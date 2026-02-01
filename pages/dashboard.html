@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting...</title>
+  </head>
+  <body>
+    <script src="../assets/js/storage.js"></script>
+    <script>
+      const s = getSession();
+      if (!s) {
+        window.location.href = "login.html";
+      } else if (s.role === "Super Admin") {
+        window.location.href = "dashboard-super.html";
+      } else if (s.role === "Admin") {
+        window.location.href = "dashboard-kpi.html";
+      } else if (s.role === "Customer") {
+        window.location.href = "dashboard-customer.html";
+      } else {
+        window.location.href = "dashboard-staff.html";
+      }
+    </script>
+  </body>
+</html>

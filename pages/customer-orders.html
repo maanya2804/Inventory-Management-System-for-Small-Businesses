@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - InventoryIQ</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body data-require-auth="true" data-page="customer-orders">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="../logo.jpeg" alt="InventoryIQ" />
+          <div>InventoryIQ</div>
+        </div>
+        <nav class="nav">
+          <a href="dashboard-customer.html" data-nav="dashboard">Shop</a>
+          <a href="customer-orders.html" data-nav="customer-orders">My Orders</a>
+        </nav>
+        <div class="sidebarFooter">Customer Portal</div>
+      </aside>
+
+      <div class="mainCol">
+        <header class="topbar">
+          <div class="title">My Orders</div>
+          <div class="meta">
+            <span id="sessionMeta"></span>
+            <button id="logoutBtn" class="btnLink" type="button">Logout</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="card">
+            <div class="sectionTitle">Order History</div>
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Shipping Address</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+            <div class="notice" style="margin-top: 10px;">Only orders placed by customers are shown here.</div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/customer-orders.js"></script>
+  </body>
+</html>

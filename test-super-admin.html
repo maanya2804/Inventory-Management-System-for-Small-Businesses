@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .test-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .info {
+            color: #17a2b8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Super Admin Dashboard Test</h1>
+    
+    <div class="test-section">
+        <h3>Testing Super Admin Dashboard</h3>
+        <p>If you can see this page, the basic HTML structure is working.</p>
+        <p>Open the actual Super Admin dashboard at: <a href="pages/dashboard-super.html">dashboard-super.html</a></p>
+    </div>
+
+    <div class="test-section">
+        <h3>Common Issues to Check:</h3>
+        <ul>
+            <li>✅ Navigation works (try clicking different menu items)</li>
+            <li>✅ Charts display properly (no more disturbances)</li>
+            <li>✅ Export buttons work (Export, Refresh, Settings)</li>
+            <li>✅ Data displays correctly (Revenue, Orders, Products, Users)</li>
+            <li>✅ Date/time updates automatically</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h3>Login Credentials:</h3>
+        <p><strong>Role:</strong> Super Admin</p>
+        <p><strong>Password:</strong> super123</p>
+    </div>
+
+    <div class="test-section">
+        <h3>If Still Not Working:</h3>
+        <p>Check browser console (F12) for JavaScript errors.</p>
+        <p>Common issues:</p>
+        <ul>
+            <li>Chart.js CDN blocked by tracking prevention - should be resolved</li>
+            <li>JavaScript errors in console - check for red error messages</li>
+            <li>Missing data - check localStorage</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h3>Quick Fixes:</h3>
+        <button onclick="localStorage.clear()">Clear Local Storage</button>
+        <button onclick="location.reload()">Reload Page</button>
+        <button onclick="window.open('pages/dashboard-super.html', '_blank')">Open in New Tab</button>
+    </div>
+</body>
+</html>

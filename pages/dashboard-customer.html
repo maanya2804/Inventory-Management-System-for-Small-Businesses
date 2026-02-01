@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Portal - Smart Stock</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="../assets/css/common-bg.css" />
+  </head>
+  <body data-require-auth="true" data-page="dashboard">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="../logo.jpeg" alt="Smart Stock" />
+          <div>Smart Stock</div>
+        </div>
+        <nav class="nav">
+          <a href="dashboard-customer.html" data-nav="dashboard">Shop</a>
+          <a href="#cart" data-nav="cart">Cart</a>
+          <a href="customer-orders.html" data-nav="customer-orders">My Orders</a>
+        </nav>
+        <div class="sidebarFooter">Customer Portal</div>
+      </aside>
+
+      <div class="mainCol">
+        <header class="topbar">
+          <div class="title">Shop</div>
+          <div class="meta">
+            <span id="sessionMeta"></span>
+            <button id="logoutBtn" class="btnLink" type="button">Logout</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="card">
+            <div class="sectionTitle">Available Products</div>
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="shopBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px;" id="shippingSection">
+            <div class="sectionTitle">Shipping Address</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+              <div>
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">Full Name</label>
+                <input type="text" id="shipName" class="input" placeholder="Enter your full name" style="width: 100%;">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">Phone Number</label>
+                <input type="tel" id="shipPhone" class="input" placeholder="Enter your phone number" style="width: 100%;">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">Street Address</label>
+                <input type="text" id="shipAddress" class="input" placeholder="Enter your street address" style="width: 100%;">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">City</label>
+                <input type="text" id="shipCity" class="input" placeholder="Enter your city" style="width: 100%;">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">Postal Code</label>
+                <input type="text" id="shipPostal" class="input" placeholder="Enter postal code" style="width: 100%;">
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px;" id="cartSection">
+            <div class="sectionTitle">Cart</div>
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cartBody"></tbody>
+              </table>
+            </div>
+            <div class="actions" style="margin-top: 10px;">
+              <div id="cartTotal" class="notice"></div>
+              <button id="placeOrderBtn" class="btn btnPrimary" type="button">Place Order</button>
+              <button id="testCartBtn" class="btn" type="button">Test Cart</button>
+              <button id="refreshCartBtn" class="btn" type="button">Refresh Cart</button>
+              <div id="cartMsg" class="notice"></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/dashboard-customer.js"></script>
+  </body>
+</html>

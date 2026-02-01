@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alerts - InventoryIQ</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <style>
+      .dashboardHeader {
+        background: #1a2332;
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .dashboardTitle {
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .dashboardActions {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+      .dashboardActions button, .dashboardActions .btnLink {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .dashboardActions button:hover {
+        background: rgba(255,255,255,0.2);
+      }
+      .dashboardContent {
+        background: #f5f7fa;
+        min-height: calc(100vh - 80px);
+        padding: 30px;
+      }
+      .statsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      .statCard {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .statCard:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      }
+      .statIcon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 16px;
+      }
+      .statValue {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a2332;
+        margin-bottom: 8px;
+      }
+      .statLabel {
+        color: #64748b;
+        font-size: 14px;
+      }
+      .tableCard {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+      .sectionTitle {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1a2332;
+        margin-bottom: 20px;
+      }
+      .tableWrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        padding: 12px;
+        font-weight: 600;
+        color: #374151;
+        border-bottom: 2px solid #e5e7eb;
+        font-size: 14px;
+      }
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 14px;
+      }
+      tr:hover {
+        background: #f9fafb;
+      }
+      .badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .badgeOk {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .badgeLow {
+        background: #fed7aa;
+        color: #92400e;
+      }
+      .badgeDanger {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .badgePrimary {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+      .btn {
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        font-size: 12px;
+      }
+      .btnPrimary {
+        background: #667eea;
+        color: white;
+      }
+      .btnPrimary:hover {
+        background: #5a67d8;
+      }
+    </style>
+  </head>
+  <body data-require-auth="true" data-page="alerts">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="../logo.jpeg" alt="InventoryIQ" />
+          <div>InventoryIQ</div>
+        </div>
+        <nav class="nav" id="roleNav"></nav>
+        <div class="sidebarFooter" id="roleFooter"></div>
+      </aside>
+
+      <div class="mainCol">
+        <header class="dashboardHeader">
+          <div class="dashboardTitle">System Alerts</div>
+          <div class="dashboardActions">
+            <button>📊 Export</button>
+            <button>🔄 Refresh</button>
+            <button>⚙️ Settings</button>
+            <button id="logoutBtn" class="btnLink" type="button">Logout</button>
+          </div>
+        </header>
+
+        <div class="dashboardContent">
+          <div class="statsGrid">
+            <div class="statCard">
+              <div class="statIcon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">🔔</div>
+              <div class="statValue" id="totalAlerts">0</div>
+              <div class="statLabel">Total Alerts</div>
+            </div>
+            <div class="statCard">
+              <div class="statIcon" style="background: linear-gradient(135deg, #fed7aa 0%, #fb923c 100%); color: white;">⏳</div>
+              <div class="statValue" id="activeAlerts">0</div>
+              <div class="statLabel">Active Alerts</div>
+            </div>
+            <div class="statCard">
+              <div class="statIcon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">✅</div>
+              <div class="statValue" id="resolvedAlerts">0</div>
+              <div class="statLabel">Resolved Today</div>
+            </div>
+            <div class="statCard">
+              <div class="statIcon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;">⚠️</div>
+              <div class="statValue" id="criticalAlerts">0</div>
+              <div class="statLabel">Critical Alerts</div>
+            </div>
+          </div>
+
+          <div class="tableCard">
+            <div class="sectionTitle">Recent Alerts</div>
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Type</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="alertsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/alerts-new.js"></script>
+  </body>
+</html>

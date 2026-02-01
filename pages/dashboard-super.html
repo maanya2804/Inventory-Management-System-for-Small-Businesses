@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Admin Dashboard - Smart Stock</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body data-require-auth="true" data-page="dashboard">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="../logo.jpeg" alt="Smart Stock" />
+          <div>Smart Stock</div>
+        </div>
+        <nav class="nav">
+          <a href="dashboard-super.html" data-nav="dashboard">Dashboard</a>
+          <a href="users.html" data-nav="users">Users</a>
+          <a href="settings.html" data-nav="settings">Settings</a>
+          <a href="global-reports.html" data-nav="global-reports">Global Reports</a>
+        </nav>
+        <div class="sidebarFooter">Super Admin Panel</div>
+      </aside>
+
+      <div class="mainCol">
+        <header class="topbar">
+          <div class="title">Super Admin Dashboard</div>
+          <div class="meta">
+            <span id="sessionMeta"></span>
+            <button id="logoutBtn" class="btnLink" type="button">Logout</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+            <div class="card">
+              <div class="sectionTitle">Current Time & Date</div>
+              <div id="currentDateTime" style="font-size: 14px; color: var(--muted);">Loading...</div>
+            </div>
+            <div class="card">
+              <div class="sectionTitle">Summary</div>
+              <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div><strong>Today's Revenue:</strong> <span id="summaryRevenue">$0</span></div>
+                <div><strong>Orders:</strong> <span id="summaryOrders">0</span></div>
+                <div><strong>Products:</strong> <span id="summaryProducts">0</span></div>
+                <div><strong>Users:</strong> <span id="summaryUsers">0</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+            <div class="card">
+              <div class="sectionTitle">Sales by Category</div>
+              <div style="position: relative; height: 240px;">
+                <canvas id="salesByCategoryChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="sectionTitle">Revenue by Region</div>
+              <div style="position: relative; height: 240px;">
+                <canvas id="revenueByRegionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="card">
+            <div class="sectionTitle">Top Selling Products</div>
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Returned</th>
+                    <th>Sold</th>
+                    <th>Stock</th>
+                    <th>Stack</th>
+                  </tr>
+                </thead>
+                <tbody id="topProductsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/export-utils.js"></script>
+    <script src="../assets/js/dashboard-super.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reset Session</title>
+</head>
+<body>
+    <h1>Resetting Session...</h1>
+    <script>
+        // Clear all session data
+        localStorage.clear();
+        
+        // Redirect to login
+        setTimeout(() => {
+            window.location.href = 'pages/login.html';
+        }, 1000);
+    </script>
+</body>
+</html>

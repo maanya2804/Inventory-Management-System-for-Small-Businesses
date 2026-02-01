@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders - InventoryIQ</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body data-require-auth="true" data-page="orders">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="../logo.jpeg" alt="InventoryIQ" />
+          <div>InventoryIQ</div>
+        </div>
+        <nav class="nav" id="roleNav"></nav>
+        <div class="sidebarFooter" id="roleFooter"></div>
+      </aside>
+
+      <div class="mainCol">
+        <header class="topbar">
+          <div class="title">Orders</div>
+          <div class="meta">
+            <span id="sessionMeta"></span>
+            <button id="logoutBtn" class="btnLink" type="button">Logout</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="grid">
+            <div class="card">
+              <div class="sectionTitle">Create Order</div>
+              <form id="orderForm" class="form">
+                <div class="row">
+                  <div>
+                    <div class="label">Customer</div>
+                    <input id="customer" class="input" placeholder="Walk-in" />
+                  </div>
+                  <div>
+                    <div class="label">Product</div>
+                    <select id="itemSelect"></select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div>
+                    <div class="label">Quantity</div>
+                    <input id="orderQty" class="input" type="number" min="1" required />
+                  </div>
+                  <div>
+                    <div class="label">Availability</div>
+                    <input id="availability" class="input" readonly />
+                  </div>
+                </div>
+                <div class="actions">
+                  <button class="btn btnPrimary" type="submit">Place Order</button>
+                  <div id="orderMsg" class="notice"></div>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="sectionTitle">Order History</div>
+              <div class="tableWrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Date</th>
+                      <th>Customer</th>
+                      <th>SKU</th>
+                      <th>Item</th>
+                      <th>Qty</th>
+                      <th>Unit</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/orders.js"></script>
+  </body>
+</html>

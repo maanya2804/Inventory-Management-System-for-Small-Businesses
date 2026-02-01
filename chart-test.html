@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chart Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        canvas { border: 1px solid #ccc; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Chart Library Test</h1>
+    
+    <div class="test-section">
+        <h3>Line Chart Test</h3>
+        <div id="lineChart"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Bar Chart Test</h3>
+        <div id="barChart"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Doughnut Chart Test</h3>
+        <div id="doughnutChart"></div>
+    </div>
+
+    <script src="assets/js/chart-ultra-simple.js"></script>
+    <script>
+        // Test line chart
+        new Chart("lineChart", "line", {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+            datasets: [{
+                label: "Revenue",
+                data: [120, 135, 128, 142, 155],
+                borderColor: "#667eea"
+            }]
+        });
+
+        // Test bar chart
+        new Chart("barChart", "bar", {
+            labels: ["Electronics", "Audio", "Charging"],
+            datasets: [{
+                data: [42, 18, 15],
+                backgroundColor: ["#667eea", "#f093fb", "#4facfe"]
+            }]
+        });
+
+        // Test doughnut chart
+        new Chart("doughnutChart", "doughnut", {
+            labels: ["Electronics", "Audio", "Charging"],
+            datasets: [{
+                data: [42, 18, 15],
+                backgroundColor: ["#667eea", "#f093fb", "#4facfe"]
+            }]
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Common background styles for all pages */
+body {
+  background: url('../background.jpg') center/cover no-repeat fixed;
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+}
+
+/* For pages with sidebar layout */
+.layout {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  min-height: 100vh;
+}
+
+/* For main content areas */
+.mainCol {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* For cards and content sections */
+.card, .content {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+}
+
+/* For headers */
+.topbar, .dashboardHeader {
+  background: rgba(26, 35, 50, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* For sidebar */
+.sidebar {
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+}

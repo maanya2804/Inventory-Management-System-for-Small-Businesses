@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management - InventoryIQ</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <style>
+      .dashboardHeader {
+        background: #1a2332;
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .dashboardTitle {
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .dashboardActions {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+      .dashboardActions button, .dashboardActions .btnLink {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .dashboardActions button:hover {
+        background: rgba(255,255,255,0.2);
+      }
+      .dashboardContent {
+        background: #f5f7fa;
+        min-height: calc(100vh - 80px);
+        padding: 30px;
+      }
+      .statsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      .statCard {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .statCard:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      }
+      .statIcon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 16px;
+      }
+      .statValue {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a2332;
+        margin-bottom: 8px;
+      }
+      .statLabel {
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .tableWrap {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th, td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      th {
+        background: #f8fafc;
+        font-weight: 600;
+        color: #374151;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      tbody tr {
+        transition: background-color 0.2s;
+      }
+      tbody tr:hover {
+        background-color: #f8fafc;
+      }
+      .badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .badgeActive {
+        background: #dcfce7;
+        color: #16a34a;
+      }
+      .badgeInactive {
+        background: #fee2e2;
+        color: #dc2626;
+      }
+      .badgeAdmin {
+        background: #dbeafe;
+        color: #2563eb;
+      }
+      .badgeStaff {
+        background: #f3e8ff;
+        color: #9333ea;
+      }
+      .badgeCustomer {
+        background: #fef3c7;
+        color: #d97706;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        font-size: 14px;
+      }
+      .btnPrimary {
+        background: #667eea;
+        color: white;
+      }
+      .btnPrimary:hover {
+        background: #5a67d8;
+      }
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropdownContent {
+        display: none;
+        position: absolute;
+        right: 0;
+        background: white;
+        min-width: 160px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        z-index: 1;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .dropdownContent a {
+        color: #374151;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.2s;
+      }
+      .dropdownContent a:hover {
+        background-color: #f3f4f6;
+      }
+      .dropdown.show .dropdownContent {
+        display: block;
+      }
+      .pageHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+      .pageHeader h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a2332;
+      }
+    </style>
+  </head>
+  <body data-require-auth="true" data-page="users">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="../logo.jpeg" alt="InventoryIQ" />
+          <div>InventoryIQ</div>
+        </div>
+        <nav class="nav" id="roleNav"></nav>
+        <div class="sidebarFooter" id="roleFooter"></div>
+      </aside>
+
+      <div class="mainCol">
+        <header class="dashboardHeader">
+          <div class="dashboardTitle">User Management</div>
+          <div class="dashboardActions">
+            <button>📊 Export</button>
+            <button>🔄 Refresh</button>
+            <button>⚙️ Settings</button>
+            <button id="logoutBtn" class="btnLink" type="button">Logout</button>
+          </div>
+        </header>
+
+        <div class="dashboardContent">
+          <div class="statsGrid">
+            <div class="statCard">
+              <div class="statIcon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">👥</div>
+              <div class="statValue" id="totalUsers">0</div>
+              <div class="statLabel">Total Users</div>
+            </div>
+            <div class="statCard">
+              <div class="statIcon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white;">✅</div>
+              <div class="statValue" id="activeUsers">0</div>
+              <div class="statLabel">Active Users</div>
+            </div>
+            <div class="statCard">
+              <div class="statIcon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">👤</div>
+              <div class="statValue" id="adminUsers">0</div>
+              <div class="statLabel">Admin Users</div>
+            </div>
+            <div class="statCard">
+              <div class="statIcon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">📈</div>
+              <div class="statValue" id="newUsers">0</div>
+              <div class="statLabel">New This Month</div>
+            </div>
+          </div>
+
+          <div class="pageHeader">
+            <h2>Users</h2>
+            <button class="btn btnPrimary" id="addUserBtn">+ Add New User</button>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Last Active</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/export-utils.js"></script>
+    <script src="../assets/js/users-new.js"></script>
+  </body>
+</html>
